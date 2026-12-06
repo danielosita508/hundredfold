@@ -100,7 +100,6 @@ const BUSINESS_SECTORS: SectorItem[] = [
     images: [
       "/images/photo-1590283603385-17ffb3a7f29f.avif",
       "/images/adeolu-eletu-E7RLgUjjazc-unsplash.webp",
-      "/images/pexels-towfiqu-barbhuiya-3440682-14527417.webp",
       "/images/cytonn-photography-n95VMLxqM2I-unsplash.webp",
     ],
     alt: "Financial capital stewardship and strategic investment",
