@@ -52,7 +52,6 @@ const PORTFOLIO_SECTORS: PortfolioSector[] = [
     image: "/images/agric-maize-crops-v2.webp",
     images: [
       "/images/agric-maize-crops-v2.webp",
-      "/images/agric-produce-aggregation.webp",
       "/images/agric-harvest.webp",
     ],
     alt: "Agricultural commodity trading, processing, and agrarian supply-chain operations",

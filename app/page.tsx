@@ -77,7 +77,6 @@ const BUSINESS_SECTORS: SectorItem[] = [
       "Coordinating agricultural commodity aggregation, farm asset acquisition, and reliable supply chain corridors across productive African basins.",
     images: [
       "/images/agric-maize-crops-v2.webp",
-      "/images/agric-produce-aggregation.webp",
       "/images/agric-harvest.webp",
     ],
     alt: "Agriculture, agro-commodity aggregation, and crop corridors",
