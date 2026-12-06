@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import FoldInquiryForm from "@/components/the-fold/FoldInquiryForm";
+import ParticipationStructureSection from "@/components/the-fold/ParticipationStructureSection";
 import {
   CinematicHeroWrapper,
   MaskedHeading,
@@ -231,101 +232,7 @@ export default function TheFoldPage() {
       </section>
 
       {/* ─── SECTION 3: INVESTMENT PARTICIPATION STRUCTURE ─── */}
-      <section className="relative w-full py-14 sm:py-18 px-6 lg:px-12">
-        <div className="max-w-[1240px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-
-            {/* Left Column: Clean Image stretched to align flush with Right Card */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.98, y: shouldReduceMotion ? 0 : 15 }}
-              whileInView={{ opacity: 1, scale: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, ease: PRO_MAX_EASE }}
-              className="lg:col-span-5 flex"
-            >
-              <div className="relative w-full min-h-[380px] lg:min-h-full rounded-3xl overflow-hidden shadow-xl border border-white bg-[#0A2F1B] group flex-1">
-                <Image
-                  src="/images/fold_syndicate_framework_v2.webp"
-                  alt="Hundredfold members collaborating and reviewing digital onboarding at the Investors Meet and Greet"
-                  fill
-                  quality={100}
-                  sizes="(max-width: 1024px) 100vw, 500px"
-                  className="object-cover object-[50%_20%] grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
-                />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none" />
-
-                <div className="absolute inset-x-0 bottom-0 p-6 z-10 flex flex-col gap-1 text-white">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#ABF67E] font-bold">
-                    STRUCTURED SYNDICATES
-                  </span>
-                  <h4 className="font-heading text-lg sm:text-xl font-bold text-white">
-                    Capital Mobilisation Framework
-                  </h4>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Right Column: Unified Single Card combining Writeup & Participation Structure */}
-            <motion.div
-              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, ease: PRO_MAX_EASE }}
-              className="lg:col-span-7 flex flex-col justify-between bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-[#DEF2F4] shadow-xl space-y-6"
-            >
-              <div className="space-y-4">
-                <div>
-                  <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#2D6C00] block">
-                    THE FOLD
-                  </span>
-                  <h2 className="font-heading text-3xl sm:text-4xl font-semibold text-[#00190A] tracking-tight mt-1">
-                    Investment Participation Structure
-                  </h2>
-                </div>
-
-                <div className="space-y-3 text-sm sm:text-base text-[#424842] leading-relaxed font-normal">
-                  <p>
-                    The Fold operates through structured investment participation groups of varying sizes, bringing members together to mobilise capital towards defined investment opportunities.
-                  </p>
-                  <p>
-                    Each participation structure is determined by the capital requirements, financial commitments and operational considerations of the proposed investment.
-                  </p>
-                  <p>
-                    Participation sizes are not restricted to specific industries or business categories. Instead, each investment opportunity determines the appropriate participation structure and capital threshold.
-                  </p>
-                </div>
-              </div>
-
-              {/* Integrated Participation Structure Table (Aligned flush inside the same container) */}
-              <div className="pt-5 border-t border-[#DEF2F4]">
-                <div className="flex items-center justify-between pb-3 border-b border-[#DEF2F4] text-xs font-bold uppercase tracking-wider text-[#2D6C00]">
-                  <span>Participation structure</span>
-                  <span className="text-right">Number of participants</span>
-                </div>
-                <div className="divide-y divide-[#DEF2F4]/60">
-                  {[
-                    { structure: "Unit 10", participants: "10 Members" },
-                    { structure: "Unit 20", participants: "20 Members" },
-                    { structure: "Unit 50", participants: "50 Members" },
-                    { structure: "Unit 60", participants: "60 Members" },
-                    { structure: "Unit 100", participants: "100 Members" },
-                  ].map((row) => (
-                    <div
-                      key={row.structure}
-                      className="flex items-center justify-between py-2.5 text-sm transition-colors hover:bg-[#E9FDFF]/50 rounded-md px-1 -mx-1"
-                    >
-                      <span className="font-semibold text-[#00190A] tracking-wide">{row.structure}</span>
-                      <span className="text-[#424842] font-semibold text-right">{row.participants}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-
-          </div>
-        </div>
-      </section>
+      <ParticipationStructureSection />
 
       {/* ─── SECTION 4: UNDERSTANDING YOUR JOURNEY (Five Progressive Stage Cards) ─── */}
       <section className="relative w-full py-14 sm:py-18 px-6 lg:px-12 bg-white/70 border-y border-[#DEF2F4]">
