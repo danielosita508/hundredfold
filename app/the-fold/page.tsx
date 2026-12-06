@@ -245,8 +245,8 @@ export default function TheFoldPage() {
             >
               <div className="relative w-full min-h-[380px] lg:min-h-full rounded-3xl overflow-hidden shadow-xl border border-white bg-[#0A2F1B] group flex-1">
                 <Image
-                  src="/images/fold_syndicate_framework.webp"
-                  alt="Hundredfold directors presenting the Capital Mobilisation Framework at the Investors Meet and Greet"
+                  src="/images/fold_syndicate_framework_v2.webp"
+                  alt="Hundredfold members collaborating and reviewing digital onboarding at the Investors Meet and Greet"
                   fill
                   quality={100}
                   sizes="(max-width: 1024px) 100vw, 500px"
