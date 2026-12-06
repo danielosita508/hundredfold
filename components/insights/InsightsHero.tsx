@@ -10,14 +10,14 @@ const PRO_MAX_EASE = [0.16, 1, 0.3, 1] as const;
 
 const INSIGHTS_HERO_SLIDES = [
   {
-    image: "/images/agric-maize-crops.jpg",
+    image: "/images/agric-maize-crops.webp",
     alt: "Agricultural commodity corridors and trade logistics analysis",
     title: "News & Insights",
     description:
       "Thought leadership, macroeconomic analysis, and strategic intelligence shaping African commerce and institutional asset deployment.",
   },
   {
-    image: "/images/sean-pollock-PhYq704ffdA-unsplash.jpg",
+    image: "/images/sean-pollock-PhYq704ffdA-unsplash.webp",
     alt: "Commercial real estate and tangible asset research",
     title: "News & Insights",
     description:
@@ -31,7 +31,7 @@ const INSIGHTS_HERO_SLIDES = [
       "Thought leadership, macroeconomic analysis, and strategic intelligence shaping African commerce and institutional asset deployment.",
   },
   {
-    image: "/images/adeolu-eletu-E7RLgUjjazc-unsplash.jpg",
+    image: "/images/adeolu-eletu-E7RLgUjjazc-unsplash.webp",
     alt: "Corporate governance and sovereign enterprise thought leadership",
     title: "News & Insights",
     description:

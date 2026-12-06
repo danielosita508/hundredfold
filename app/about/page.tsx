@@ -3,51 +3,23 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence, useReducedMotion, type Variants } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion, type Variants } from "motion/react";
+import { ArrowRightIcon, XIcon, ChevronDownIcon } from "@/components/ui/Icons";
 import {
-  ArrowRightIcon,
-  XIcon,
-  TargetIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  PauseIcon,
-  PlayIcon,
-  ChevronDownIcon,
-} from "@/components/ui/Icons";
-import MaskedTextReveal from "@/components/animations/MaskedTextReveal";
-import Tilt3DCard from "@/components/animations/Tilt3DCard";
+  MaskedHeading,
+  Tilt3DCard,
+} from "@/components/animations/CinematicPrimitives";
 
 const PRO_MAX_EASE = [0.16, 1, 0.3, 1] as const;
 
 // Editorial Hero Auto-Fading Slides
 const ABOUT_HERO_SLIDES = [
   {
-    image: "/images/pexels-artem-korolev-2159253660-38320074.jpg",
+    image: "/images/pexels-artem-korolev-2159253660-38320074.webp",
     alt: "Hundredfold Pan-African Enterprise - Redefining Partnerships",
     title: "Redefining Partnerships.",
     description:
       "Hundredfold Innovation Network is a community-driven investment and business network designed to connect individuals around structured opportunities for wealth creation.",
-  },
-  {
-    image: "/images/benjamin-child-GWe0dlVD9e0-unsplash.jpg",
-    alt: "Institutional Governance & Executive Boardroom Assembly",
-    title: "Governed for Generations.",
-    description:
-      "Embedding uncompromising statutory transparency, fiduciary accountability, and board oversight into every venture we launch or capitalize.",
-  },
-  {
-    image: "/images/adeolu-eletu-E7RLgUjjazc-unsplash.jpg",
-    alt: "Strategic African Leadership & Commercial Strategy",
-    title: "Africapitalism in Action.",
-    description:
-      "Championing private-sector enterprise to drive sustainable economic transformation, regional trade connectivity, and generational wealth.",
-  },
-  {
-    image: "/images/charles-forerunner-3fPXt37X6UQ-unsplash.jpg",
-    alt: "Enduring Enterprise Architecture & Asset Expansion",
-    title: "Institutional Stewardship.",
-    description:
-      "Bridging the gap between ambitious African opportunity and world-class operational execution through disciplined syndicate architecture.",
   },
 ];
 
@@ -67,7 +39,7 @@ const LEADERSHIP_TEAM: LeaderProfile[] = [
     role: "Founder & CEO",
     initials: "DE",
     focus: "Strategic Vision & Capital Allocation",
-    image: "/images/team_daniel_evans_v3.jpg",
+    image: "/images/team_daniel_evans_v3.webp",
     bio: "Executive leader and founder guiding Hundredfold's strategic vision, commercial alliances, capital allocation, and corporate governance. Anchored in the philosophy of Africapitalism, he steers the group's overarching mandate to build disciplined African enterprise across agriculture, real estate, finance, and technology.",
     credentials: [
       "Executive Leadership & Capital Strategy",
@@ -80,7 +52,7 @@ const LEADERSHIP_TEAM: LeaderProfile[] = [
     role: "Co-Founder & Executive Secretary",
     initials: "NR",
     focus: "Corporate Governance & Executive Administration",
-    image: "/images/team_nkwoboko_ramson_v1.jpg",
+    image: "/images/team_nkwoboko_ramson_v1.webp",
     bio: "Executive Secretary and co-founder overseeing institutional administration, board secretarial governance, and statutory stakeholder coordination. Directs corporate operational execution and regulatory frameworks connecting Hundredfold's enterprise entities across Nigeria and West Africa.",
     credentials: [
       "Executive Secretarial Administration & Board Governance",
@@ -93,7 +65,7 @@ const LEADERSHIP_TEAM: LeaderProfile[] = [
     role: "Co-Founder & Director of Compliance & Governance",
     initials: "AS",
     focus: "Governance, Statutory Compliance & Institutional Oversight",
-    image: "/images/team_ajuebor_samuel_v1.jpg",
+    image: "/images/team_ajuebor_samuel_v1.webp",
     bio: "Co-Founder and Director of Compliance & Governance managing statutory adherence, institutional alliances, and anti-money laundering controls. Dedicated to embedding institutional standards of transparency, SCUML anti-money laundering frameworks, and corporate accountability into every transaction.",
     credentials: [
       "Statutory AML / SCUML Compliance Rigour",
@@ -106,7 +78,7 @@ const LEADERSHIP_TEAM: LeaderProfile[] = [
     role: "Co-Founder & Director of Strategy & Business Development",
     initials: "EP",
     focus: "Strategy, Commercial Expansion & Asset Stewardship",
-    image: "/images/team_egwuatu_peter_v2.jpg",
+    image: "/images/team_egwuatu_peter_v2.webp",
     bio: "Co-Founder and Director of Strategy & Business Development focusing on strategic expansion, commercial alliances, and disciplined capital allocation. Guides the group's tangible asset acquisition frameworks, enterprise underwriting, and long-term business compounding.",
     credentials: [
       "Strategic Corporate Expansion & Joint Ventures",
@@ -119,7 +91,7 @@ const LEADERSHIP_TEAM: LeaderProfile[] = [
     role: "Co-Founder & Director of Membership & Investor Relations",
     initials: "GE",
     focus: "Membership Expansion, Investor Relations & Syndicate Strategy",
-    image: "/images/team_eregare_godson_v1.jpg",
+    image: "/images/team_eregare_godson_v1.webp",
     bio: "Co-Founder and Director of Membership & Investor Relations stewarding private partnership cohorts, investor engagement, and community network expansion. Coordinates vetted private syndicates, investor communications, and strategic relationship development for The Fold and Hundredfold initiatives.",
     credentials: [
       "Investor Relations & Capital Cohort Stewardship",
@@ -133,31 +105,18 @@ export default function AboutPage() {
   const shouldReduceMotion = useReducedMotion();
   const [selectedLeader, setSelectedLeader] = useState<LeaderProfile | null>(null);
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
 
   const ceo = LEADERSHIP_TEAM[0];
   const directors = LEADERSHIP_TEAM.slice(1);
 
   // Auto-fading hero carousel timer
   useEffect(() => {
-    if (isPaused) return;
+    if (ABOUT_HERO_SLIDES.length <= 1) return;
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % ABOUT_HERO_SLIDES.length);
     }, 6500);
     return () => clearInterval(timer);
-  }, [isPaused]);
-
-  const handlePrevSlide = () => {
-    setCurrentSlide((prev) => (prev === 0 ? ABOUT_HERO_SLIDES.length - 1 : prev - 1));
-  };
-
-  const handleNextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % ABOUT_HERO_SLIDES.length);
-  };
-
-  const handleTogglePause = () => {
-    setIsPaused((prev) => !prev);
-  };
+  }, []);
 
   // Close modal on Escape key press
   useEffect(() => {
@@ -169,19 +128,6 @@ export default function AboutPage() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
-
-  const fadeInVariants: Variants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 24 },
-    visible: (custom: number = 0) => ({
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: shouldReduceMotion ? 0 : 0.6,
-        delay: shouldReduceMotion ? 0 : custom * 0.08,
-        ease: PRO_MAX_EASE,
-      },
-    }),
-  };
 
   const staggerGridVariants: Variants = {
     hidden: { opacity: 0 },
@@ -245,14 +191,14 @@ export default function AboutPage() {
 
           {/* Left: Headline & Writeup sitting at the bottom-left */}
           <div className="flex flex-col items-start max-w-[580px]">
-            <MaskedTextReveal
+            <MaskedHeading
               key={`about-h1-${currentSlide}`}
               as="h1"
               animate
               className="font-poppins text-[30px] sm:text-[36px] lg:text-[42px] font-bold leading-[1.15] tracking-[-0.02em] text-white drop-shadow-md text-left"
             >
               {ABOUT_HERO_SLIDES[currentSlide].title}
-            </MaskedTextReveal>
+            </MaskedHeading>
 
             {/* Hundredfold Brand Green Accent Divider */}
             <div className="my-4 sm:my-5 h-[2px] w-[200px] bg-[#9BE564]" />
@@ -322,7 +268,7 @@ export default function AboutPage() {
               <div className="w-full sm:w-[420px] lg:w-[480px] lg:float-right lg:ml-12 lg:mb-8 mb-8">
                 <div className="relative aspect-[4/4.2] w-full rounded-3xl overflow-hidden shadow-2xl border border-white/60 bg-[#0A2F1B] group">
                   <Image
-                    src="/images/team_daniel_evans_v3.jpg"
+                    src="/images/team_daniel_evans_v3.webp"
                     alt="Daniel C. Evans — Founder & Chief Executive Officer"
                     fill
                     sizes="(max-width: 1024px) 100vw, 480px"
@@ -523,15 +469,27 @@ export default function AboutPage() {
 
             {/* Modal Dialog Content: Wide Executive Portfolio View with Crisp Spring Scale */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 16 }}
+              initial={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.95, y: 16 }
+              }
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 16 }}
-              transition={{
-                type: "spring",
-                stiffness: 320,
-                damping: 26,
-                mass: 0.8,
-              }}
+              exit={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.95, y: 16 }
+              }
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0.15 }
+                  : {
+                      type: "spring",
+                      stiffness: 320,
+                      damping: 26,
+                      mass: 0.8,
+                    }
+              }
               role="dialog"
               aria-modal="true"
               className="relative w-full max-w-[880px] lg:max-w-[940px] bg-white rounded-3xl shadow-2xl overflow-hidden z-10 m-auto my-4 sm:my-8 border border-black/5 flex flex-col md:flex-row"
@@ -597,7 +555,7 @@ export default function AboutPage() {
             {/* Left Column: Image with Clean Aesthetic */}
             <div className="lg:col-span-5 relative aspect-[4/3] sm:aspect-[1/1] w-full rounded-3xl overflow-hidden shadow-2xl border border-white/80 bg-[#0A2F1B] group">
               <Image
-                src="/images/istockphoto-2189200243-612x612.jpg"
+                src="/images/istockphoto-2189200243-612x612.webp"
                 alt="Leadership, Training, Community & Strategic Alliance Cohorts"
                 fill
                 sizes="100vw"
@@ -612,9 +570,12 @@ export default function AboutPage() {
                 THE FOLD &amp; ALLIANCES
               </span>
 
-              <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#00190A] tracking-tight leading-[1.12]">
+              <MaskedHeading
+                as="h2"
+                className="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#00190A] tracking-tight leading-[1.12]"
+              >
                 Convening Forward-Thinking Leaders.
-              </h2>
+              </MaskedHeading>
 
               <p className="text-base sm:text-lg text-[#424842] leading-relaxed">
                 Through The Fold and our institutional alliances, we assemble private syndicates and ambitious business operators into structured cohorts. Every cohort provides member mentorship, financial education, and an active voice in governance.
@@ -638,9 +599,12 @@ export default function AboutPage() {
       <section id="vision-mission" className="w-full px-6 lg:px-12 py-16 lg:py-24 bg-white border-t border-[#c1c8c0]/25 scroll-mt-20">
         <div className="max-w-[1360px] mx-auto flex flex-col gap-10">
           <div>
-            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl text-[#00190A] tracking-tight font-semibold">
+            <MaskedHeading
+              as="h2"
+              className="font-heading text-3xl sm:text-4xl lg:text-5xl text-[#00190A] tracking-tight font-semibold"
+            >
               Our Vision & Mission
-            </h2>
+            </MaskedHeading>
           </div>
 
           <motion.div

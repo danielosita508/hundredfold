@@ -168,12 +168,12 @@ export default function InvestmentPhilosophy() {
   return (
     <section
       id="philosophy"
-      className="relative w-full py-16 sm:py-20 lg:py-28 px-6 lg:px-12 bg-white text-[#0C1E20] scroll-mt-20 overflow-hidden border-t border-[#c1c8c0]/25"
+      className="relative w-full pt-10 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24 px-6 lg:px-12 bg-white text-[#0C1E20] scroll-mt-20 overflow-hidden border-t border-[#c1c8c0]/25"
     >
       <div className="max-w-[1360px] mx-auto">
         
         {/* Header Label / Eyebrow (Matching Heirs Holdings Style) */}
-        <div className="w-full text-center mb-10 sm:mb-14">
+        <div className="w-full text-center mb-8 sm:mb-10">
           <motion.span
             initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
             whileInView={{ opacity: 1, y: 0 }}

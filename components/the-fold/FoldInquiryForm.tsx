@@ -93,7 +93,7 @@ export default function FoldInquiryForm() {
           Join The Fold
         </h3>
         <p className="text-[#556358] text-xs sm:text-sm">
-          Fill in your details below to join our private investment network. Strictly limited to 100 members per cohort.
+          Fill in your details below to join our private investment network.
         </p>
       </div>
 

@@ -11,7 +11,7 @@ Place extracted images here. The agent will use these files — do NOT rely on i
 - `logo-mark.svg` — Vector mark if available
 
 ### Team Photos
-- `team-daniel-evans.jpg` — Daniel C. Evans (Founder & CEO)
+- `team-daniel-evans.webp` — Daniel C. Evans (Founder & CEO)
 - `team-ramson-udoka.jpg` — Ramson Udoka
 - `team-egwuatu-peter.jpg` — Egwuatu Peter
 - `team-samuel-ajuebor.jpg` — Samuel Ajuebor

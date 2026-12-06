@@ -6,18 +6,17 @@ import Image from "next/image";
 import HeroTicker from "@/components/home/HeroTicker";
 import SplitText from "@/components/ui/SplitText";
 import BackgroundBeams from "@/components/ui/BackgroundBeams";
-import siteConfig from "@/lib/site-config";
-import MaskedTextReveal from "@/components/animations/MaskedTextReveal";
-import Tilt3DCard from "@/components/animations/Tilt3DCard";
-import ParallaxImageFrame from "@/components/animations/ParallaxImageFrame";
-import { motion, AnimatePresence, useReducedMotion, type Variants } from "framer-motion";
+import {
+  CinematicHeroWrapper,
+  MaskedHeading,
+  ParallaxFrame,
+  Tilt3DCard,
+} from "@/components/animations/CinematicPrimitives";
+import SculptureLoader from "@/components/three/SculptureLoader";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import {
   ArrowRightIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
   ChevronDownIcon,
-  PauseIcon,
-  PlayIcon,
 } from "@/components/ui/Icons";
 
 const PRO_MAX_EASE = [0.16, 1, 0.3, 1] as const;
@@ -25,43 +24,35 @@ const PRO_MAX_EASE = [0.16, 1, 0.3, 1] as const;
 // Hero Auto-Fading Slides with sharp corporate Transcorp typography
 const HERO_SLIDES = [
   {
-    image: "/images/cytonn-photography-n95VMLxqM2I-unsplash.jpg",
+    image: "/images/cytonn-photography-n95VMLxqM2I-unsplash.webp",
     alt: "Executive partnership handshake and strategic African enterprise alliance",
     title: "Redefining Partnerships.",
     description:
       "Hundredfold Innovation Network is a community-driven investment and business network designed to connect individuals around structured opportunities for wealth creation.",
   },
   {
-    image: "/images/adeolu-eletu-E7RLgUjjazc-unsplash.jpg",
+    image: "/images/adeolu-eletu-E7RLgUjjazc-unsplash.webp",
     alt: "Strategic African leadership and institutional market intelligence",
     title: "Building Businesses. Creating Value.",
     description:
       "Grounded in institutional governance and disciplined capital stewardship, we pool capabilities and participate in high-conviction ventures across key sovereign sectors.",
   },
   {
-    image: "/images/agric-maize-crops.jpg",
+    image: "/images/agric-maize-crops.webp",
     alt: "Agricultural commodity corridors and fertile agro-processing basins",
     title: "Agrarian Corridors & Food Security.",
     description:
       "Coordinating large-scale agricultural commodity aggregation, supply chain logistics, and strategic off-taker partnerships connecting rural basins with industrial demand.",
   },
   {
-    image: "/images/sean-pollock-PhYq704ffdA-unsplash.jpg",
+    image: "/images/sean-pollock-PhYq704ffdA-unsplash.webp",
     alt: "Productive commercial real estate and prime logistics hubs",
     title: "Disciplined Capital. Real Assets.",
     description:
       "Acquiring prime commercial land, logistics hubs, and productive tangible assets engineered for long-term purchasing power preservation and sovereign balance-sheet compounding.",
   },
   {
-    image: "/images/benjamin-child-GWe0dlVD9e0-unsplash.jpg",
-    alt: "Executive boardroom conclave and institutional governance assembly",
-    title: "Generative Enterprise. Lasting Impact.",
-    description:
-      "Guided by the philosophy of Africapitalism, we build enduring commercial institutions that create compounding economic value for investors, partners, and communities.",
-  },
-
-  {
-    image: "/images/charles-forerunner-3fPXt37X6UQ-unsplash.jpg",
+    image: "/images/charles-forerunner-3fPXt37X6UQ-unsplash.webp",
     alt: "Modern commercial architecture and institutional infrastructure",
     title: "Institutional Rigour. Sovereign Vision.",
     description:
@@ -85,13 +76,11 @@ const BUSINESS_SECTORS: SectorItem[] = [
     description:
       "Coordinating agricultural commodity aggregation, farm asset acquisition, and reliable supply chain corridors across productive African basins.",
     images: [
-      "/images/agric-maize-crops.jpg",
-      "/images/agric-produce-aggregation.jpg",
-      "/images/agric-livestock-barn.jpg",
-      "/images/agric-cattle-ranching.jpg",
-      "/images/agric-yam-tubers.jpg",
+      "/images/agric-maize-crops.webp",
+      "/images/agric-produce-aggregation.webp",
+      "/images/agric-harvest.webp",
     ],
-    alt: "Agriculture, agro-commodity aggregation, and livestock corridors",
+    alt: "Agriculture, agro-commodity aggregation, and crop corridors",
   },
   {
     title: "Real Estate",
@@ -99,10 +88,7 @@ const BUSINESS_SECTORS: SectorItem[] = [
     description:
       "Acquiring prime commercial land, logistics hubs, and productive real estate engineered for long-term purchasing power preservation.",
     images: [
-      "/images/real-estate-modern-development.jpg",
-      "/images/real-estate-land-development.jpg",
-      "/images/real-estate-construction-skyline.jpg",
-      "/images/real-estate-building-structure.jpg",
+      "/images/real-estate-skyline-towers.webp",
     ],
     alt: "Commercial real estate, prime land holdings, and productive physical infrastructure",
   },
@@ -113,9 +99,9 @@ const BUSINESS_SECTORS: SectorItem[] = [
       "Deploying capital into structured co-investments, commercial trading operations, and high-conviction ventures under disciplined fiduciary governance.",
     images: [
       "/images/photo-1590283603385-17ffb3a7f29f.avif",
-      "/images/adeolu-eletu-E7RLgUjjazc-unsplash.jpg",
-      "/images/pexels-towfiqu-barbhuiya-3440682-14527417.jpg",
-      "/images/cytonn-photography-n95VMLxqM2I-unsplash.jpg",
+      "/images/adeolu-eletu-E7RLgUjjazc-unsplash.webp",
+      "/images/pexels-towfiqu-barbhuiya-3440682-14527417.webp",
+      "/images/cytonn-photography-n95VMLxqM2I-unsplash.webp",
     ],
     alt: "Financial capital stewardship and strategic investment",
   },
@@ -125,11 +111,7 @@ const BUSINESS_SECTORS: SectorItem[] = [
     description:
       "Backing scalable digital infrastructure, enterprise software solutions, and operational tech ventures built for regional market expansion.",
     images: [
-      "/images/tech-digital-network-mesh.jpg",
-      "/images/tech-global-connectivity-earth.jpg",
-      "/images/fotis-fotopoulos-6sAl6aQ4OWI-unsplash.jpg",
-      "/images/andras-vas-Bd7gNnWJBkU-unsplash.jpg",
-      "/images/jakub-zerdzicki-WD7S-Lz12Es-unsplash.jpg",
+      "/images/tech-3d-printer.webp",
     ],
     alt: "Technology infrastructure and digital enterprise solutions",
   },
@@ -177,9 +159,9 @@ function SectorCarouselCard({
             src={sector.images[currentIdx]}
             alt={sector.alt}
             fill
-            quality={95}
+            quality={100}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            className="object-cover object-center grayscale contrast-110 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+            className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
           />
         </motion.div>
       </AnimatePresence>
@@ -223,127 +205,126 @@ function SectorCarouselCard({
 export default function Home() {
   const shouldReduceMotion = useReducedMotion();
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
 
   // Auto-fading hero carousel timer
   useEffect(() => {
-    if (isPaused) return;
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 6500);
     return () => clearInterval(timer);
-  }, [isPaused]);
-
-  const handlePrevSlide = () => {
-    setCurrentSlide((prev) => (prev === 0 ? HERO_SLIDES.length - 1 : prev - 1));
-  };
-
-  const handleNextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-  };
-
-  const handleTogglePause = () => {
-    setIsPaused((prev) => !prev);
-  };
+  }, []);
 
   return (
     <div className="relative overflow-hidden bg-[#E9FDFF] text-[#0C1E20]">
 
       {/* ─── SECTION 1: HERO (Transcorp Style Sharp Panoramic Carousel) ─── */}
-      <section className="relative w-full h-[calc(100vh-65px)] min-h-[540px] sm:min-h-[580px] overflow-hidden bg-black flex flex-col justify-end">
+      <CinematicHeroWrapper className="w-full h-[calc(100vh-65px)] min-h-[540px] sm:min-h-[580px]">
+        <section className="relative w-full h-full overflow-hidden bg-black flex flex-col justify-end">
 
-        {/* 100% Crisp Background Slides (Zero Blur / Zero Filter) */}
-        <div className="absolute inset-0 z-0">
-          <AnimatePresence initial={false} mode="wait">
-            <motion.div
-              key={currentSlide}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 1.1, ease: "easeInOut" }}
-              className="absolute inset-0 w-full h-full"
-            >
-              <Image
-                src={HERO_SLIDES[currentSlide].image}
-                alt={HERO_SLIDES[currentSlide].alt}
-                fill
-                priority
-                quality={95}
-                sizes="100vw"
-                className="object-cover object-center"
-              />
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        {/* Subtle Dark Overlays (Just enough to be noticed, keeping photo bright & vivid) */}
-        <div className="absolute inset-0 bg-black/25 z-10 pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/40 z-10 pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/15 to-transparent z-10 pointer-events-none" />
-
-        {/* Hero Bottom Container (Unified Left Writeup + Right Actions) */}
-        <div className="relative max-w-[1360px] mx-auto px-6 lg:px-12 w-full z-20 pb-7 sm:pb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-
-          {/* Left: Headline & Writeup sitting at the bottom-left */}
-          <div className="flex flex-col items-start max-w-[560px]">
-            <MaskedTextReveal as="h1" animate duration={0.75}>
-              <span className="font-poppins text-[30px] sm:text-[36px] lg:text-[42px] font-bold leading-[1.15] tracking-[-0.02em] text-white drop-shadow-md block">
-                <SplitText
-                  key={`hero-title-${currentSlide}`}
-                  text={HERO_SLIDES[currentSlide].title}
-                  delay={0.08}
-                  duration={0.55}
-                  stagger={0.022}
-                />
-              </span>
-            </MaskedTextReveal>
-
-            {/* Hundredfold Brand Green Accent Divider */}
-            <div className="my-4 sm:my-5 h-[2px] w-[200px] bg-[#9BE564]" />
-
-            {/* Compact Sub-Headline Description */}
-            <motion.p
-              key={`hero-desc-${currentSlide}`}
-              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.1, ease: PRO_MAX_EASE }}
-              className="font-poppins text-[13px] md:text-[14px] font-normal leading-[1.65] max-w-[420px] text-white/90 drop-shadow-sm"
-            >
-              {HERO_SLIDES[currentSlide].description}
-            </motion.p>
+          {/* 100% Crisp Background Slides with Subtle 12s Ken Burns Drift */}
+          <div className="absolute inset-0 z-0">
+            <AnimatePresence initial={false} mode="wait">
+              <motion.div
+                key={currentSlide}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 1.1, ease: "easeInOut" }}
+                className="absolute inset-0 w-full h-full"
+              >
+                <motion.div
+                  animate={shouldReduceMotion ? undefined : { scale: [1, 1.08] }}
+                  transition={{
+                    duration: 12,
+                    ease: "linear",
+                    repeat: Infinity,
+                    repeatType: "reverse",
+                  }}
+                  className="relative w-full h-full will-change-transform"
+                >
+                  <Image
+                    src={HERO_SLIDES[currentSlide].image}
+                    alt={HERO_SLIDES[currentSlide].alt}
+                    fill
+                    priority
+                    quality={100}
+                    sizes="100vw"
+                    className="object-cover object-center"
+                  />
+                </motion.div>
+              </motion.div>
+            </AnimatePresence>
           </div>
 
-          {/* Right: Translucent white-bordered pill button & stacked downward chevrons */}
-          <div className="flex flex-col items-start lg:items-center gap-3 shrink-0">
-            <Link
-              href="/investments"
-              className="rounded-full border border-white/80 bg-black/25 px-7 py-3 text-[14px] font-semibold text-white hover:bg-white hover:text-black transition-all shadow-md backdrop-blur-sm whitespace-nowrap"
-            >
-              Explore Our Investments
-            </Link>
+          {/* Subtle Dark Overlays (Just enough to be noticed, keeping photo bright & vivid) */}
+          <div className="absolute inset-0 bg-black/25 z-10 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/40 z-10 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/15 to-transparent z-10 pointer-events-none" />
 
-            <button
-              type="button"
-              onClick={() => {
-                const ticker = document.getElementById("ticker");
-                if (ticker) {
-                  ticker.scrollIntoView({ behavior: "smooth" });
-                } else {
-                  window.scrollBy({ top: window.innerHeight - 76, behavior: "smooth" });
-                }
-              }}
-              className="hidden lg:flex flex-col items-center -space-y-1.5 text-white/90 hover:text-white transition-colors cursor-pointer pt-1"
-              aria-label="Scroll to next section"
-            >
-              <ChevronDownIcon className="w-4 h-4 stroke-[2]" />
-              <ChevronDownIcon className="w-4 h-4 stroke-[2]" />
-              <ChevronDownIcon className="w-4 h-4 stroke-[2]" />
-            </button>
+          {/* Hero Bottom Container (Unified Left Writeup + Right Actions) */}
+          <div className="relative max-w-[1360px] mx-auto px-6 lg:px-12 w-full z-20 pb-7 sm:pb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+
+            {/* Left: Headline & Writeup sitting at the bottom-left */}
+            <div className="flex flex-col items-start max-w-[560px]">
+              <MaskedHeading as="h1" animate duration={0.75}>
+                <span className="font-poppins text-[30px] sm:text-[36px] lg:text-[42px] font-bold leading-[1.15] tracking-[-0.02em] text-white drop-shadow-md block">
+                  <SplitText
+                    key={`hero-title-${currentSlide}`}
+                    text={HERO_SLIDES[currentSlide].title}
+                    delay={0.08}
+                    duration={0.55}
+                    stagger={0.022}
+                  />
+                </span>
+              </MaskedHeading>
+
+              {/* Hundredfold Brand Green Accent Divider */}
+              <div className="my-4 sm:my-5 h-[2px] w-[200px] bg-[#9BE564]" />
+
+              {/* Compact Sub-Headline Description */}
+              <motion.p
+                key={`hero-desc-${currentSlide}`}
+                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.1, ease: PRO_MAX_EASE }}
+                className="font-poppins text-[13px] md:text-[14px] font-normal leading-[1.65] max-w-[420px] text-white/90 drop-shadow-sm"
+              >
+                {HERO_SLIDES[currentSlide].description}
+              </motion.p>
+            </div>
+
+            {/* Right: Translucent white-bordered pill button & stacked downward chevrons */}
+            <div className="flex flex-col items-start lg:items-center gap-3 shrink-0">
+              <Link
+                href="/investments"
+                className="rounded-full border border-white/80 bg-black/25 px-7 py-3 text-[14px] font-semibold text-white hover:bg-white hover:text-black transition-all shadow-md backdrop-blur-sm whitespace-nowrap"
+              >
+                Explore Our Investments
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => {
+                  const ticker = document.getElementById("ticker");
+                  if (ticker) {
+                    ticker.scrollIntoView({ behavior: "smooth" });
+                  } else {
+                    window.scrollBy({ top: window.innerHeight - 76, behavior: "smooth" });
+                  }
+                }}
+                className="hidden lg:flex flex-col items-center -space-y-1.5 text-white/90 hover:text-white transition-colors cursor-pointer pt-1"
+                aria-label="Scroll to next section"
+              >
+                <ChevronDownIcon className="w-4 h-4 stroke-[2]" />
+                <ChevronDownIcon className="w-4 h-4 stroke-[2]" />
+                <ChevronDownIcon className="w-4 h-4 stroke-[2]" />
+              </button>
+            </div>
+
           </div>
 
-        </div>
-
-      </section>
+        </section>
+      </CinematicHeroWrapper>
 
       {/* ─── CONTINUOUS INSTITUTIONAL MANDATE TICKER (Directly Below Hero) ─── */}
       <HeroTicker />
@@ -365,9 +346,12 @@ export default function Home() {
                 WHO WE ARE
               </span>
 
-              <h2 className="font-poppins text-3xl sm:text-4xl md:text-5xl font-bold text-[#00190A] tracking-[-0.02em] leading-[1.15] block">
+              <MaskedHeading
+                as="h2"
+                className="font-heading text-3xl sm:text-4xl md:text-5xl font-semibold text-[#00190A] tracking-tight leading-[1.15]"
+              >
                 A Network Built Around Community and Opportunity.
-              </h2>
+              </MaskedHeading>
 
               <p className="text-base sm:text-lg text-[#424842] leading-relaxed font-normal">
                 Hundredfold Innovation Network Ltd is an African business and investment company focused on identifying commercial opportunities, building strategic relationships and developing ventures with long-term potential.
@@ -393,16 +377,16 @@ export default function Home() {
               className="lg:col-span-5"
             >
               <div className="relative aspect-[4/3] w-full rounded-3xl overflow-hidden shadow-2xl border border-white bg-[#0A2F1B] group">
-                <ParallaxImageFrame containerClassName="w-full h-full">
+                <ParallaxFrame containerClassName="w-full h-full">
                   <Image
-                    src="/images/premium_photo-1707155465391-5cfc46746a34.avif"
-                    alt="Executive boardroom presentation and institutional strategic briefing"
+                    src="/images/directors_event_group.webp"
+                    alt="Hundredfold Innovation Network directors presenting at the Investors Meet and Greet"
                     fill
                     quality={100}
                     sizes="(max-width: 1024px) 100vw, 550px"
-                    className="object-cover object-center grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+                    className="object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
-                </ParallaxImageFrame>
+                </ParallaxFrame>
               </div>
             </motion.div>
 
@@ -426,9 +410,12 @@ export default function Home() {
                 INVESTMENTS
               </span>
 
-              <h2 className="font-poppins text-3xl sm:text-4xl md:text-5xl font-bold text-[#00190A] tracking-[-0.02em] leading-[1.15] block">
+              <MaskedHeading
+                as="h2"
+                className="font-heading text-3xl sm:text-4xl md:text-5xl font-semibold text-[#00190A] tracking-tight leading-[1.15]"
+              >
                 Where We Focus
-              </h2>
+              </MaskedHeading>
 
               <p className="text-base sm:text-lg text-[#424842] leading-relaxed">
                 We deploy capital, expertise and network resources across four strategic commercial pillars.
@@ -475,31 +462,40 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── SECTION 4: OUR APPROACH (Simple Centralized Summary) ─── */}
+      {/* ─── SECTION 4: OUR APPROACH / INVESTMENT PHILOSOPHY (Text + Procedural 3D Sculpture) ─── */}
       <section className="relative w-full py-16 sm:py-20 lg:py-24 bg-white/70">
-        <div className="max-w-[860px] mx-auto px-6 lg:px-8 text-center">
+        <div className="max-w-[1320px] mx-auto px-6 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-          <motion.div
-            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, ease: PRO_MAX_EASE }}
-            className="flex flex-col items-center space-y-4 sm:space-y-6"
-          >
-            <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#2D6C00] block">
-              OUR APPROACH
-            </span>
+            <motion.div
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, ease: PRO_MAX_EASE }}
+              className="lg:col-span-7 flex flex-col items-start text-left space-y-4 sm:space-y-6"
+            >
+              <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#2D6C00] block">
+                OUR APPROACH
+              </span>
 
-            <h2 className="font-poppins text-3xl sm:text-4xl md:text-5xl font-bold text-[#00190A] tracking-[-0.02em] leading-[1.15] block">
-              Opportunity With Purpose. <br className="hidden sm:inline" />
-              Growth With Discipline.
-            </h2>
+              <MaskedHeading
+                as="h2"
+                className="font-heading text-3xl sm:text-4xl md:text-5xl font-semibold text-[#00190A] tracking-tight leading-[1.15]"
+              >
+                Opportunity With Purpose. <br className="hidden sm:inline" />
+                Growth With Discipline.
+              </MaskedHeading>
 
-            <p className="text-base sm:text-lg lg:text-xl text-[#424842] leading-relaxed font-light">
-              We approach every venture with research-led judgment, disciplined risk management, and long-term commitment. Guided by commercial integrity, rigorous due diligence, and active execution, we build generative assets that endure across economic cycles.
-            </p>
-          </motion.div>
+              <p className="text-base sm:text-lg lg:text-xl text-[#424842] leading-relaxed font-light max-w-2xl">
+                We approach every venture with research-led judgment, disciplined risk management, and long-term commitment. Guided by commercial integrity, rigorous due diligence, and active execution, we build generative assets that endure across economic cycles.
+              </p>
+            </motion.div>
 
+            <div className="lg:col-span-5 flex items-center justify-center">
+              <SculptureLoader className="w-full" />
+            </div>
+
+          </div>
         </div>
       </section>
 
@@ -524,9 +520,12 @@ export default function Home() {
                   THE COMMUNITY
                 </span>
 
-                <h3 className="font-poppins text-2xl sm:text-3xl lg:text-4xl font-bold text-[#00190A] tracking-[-0.02em] block">
+                <MaskedHeading
+                  as="h3"
+                  className="font-heading text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#00190A] tracking-tight"
+                >
                   Welcome to The Fold
-                </h3>
+                </MaskedHeading>
 
                 <p className="text-sm sm:text-base text-[#424842] leading-relaxed">
                   The Fold is the private membership and community arm of Hundredfold Innovation Network Ltd. It convenes forward-thinking individuals, business leaders, and investors who share a common commitment to disciplined growth, ethical commerce, and collective economic advancement.

@@ -24,7 +24,7 @@ const FIVE_PILLARS: CorporatePillar[] = [
     tagline: "Collective capital and pan-African syndicate strength",
     description:
       "We believe profound economic transformation occurs when visionary operators, patient capital, and regional networks pool their capabilities. Unity transforms fragmented commercial effort into scaled continental leverage.",
-    image: "/images/benjamin-child-GWe0dlVD9e0-unsplash.jpg",
+    image: "/images/directors_event_group.webp",
     alt: "Corporate leadership assembly and collective alliance",
     showGlobeByDefault: true,
   },
@@ -34,7 +34,7 @@ const FIVE_PILLARS: CorporatePillar[] = [
     description:
       "Structured capital underwriting, strict risk-adjusted modeling, and non-speculative prudence precede every transaction. We reject speculative market hype in favor of cash-generative, defensible commercial balance sheets.",
     tagline: "Structured underwriting and fiduciary prudence",
-    image: "/images/charles-forerunner-3fPXt37X6UQ-unsplash.jpg",
+    image: "/images/charles-forerunner-3fPXt37X6UQ-unsplash.webp",
     alt: "Modern institutional commercial architecture",
   },
   {
@@ -43,7 +43,7 @@ const FIVE_PILLARS: CorporatePillar[] = [
     description:
       "Total statutory compliance, transparent board oversight, SCUML anti-money laundering frameworks, and ethical corporate integrity. Institutional governance protects investor trust and anchors multi-decade asset compounding.",
     tagline: "Statutory adherence and fiduciary transparency",
-    image: "/images/adeolu-eletu-E7RLgUjjazc-unsplash.jpg",
+    image: "/images/adeolu-eletu-E7RLgUjjazc-unsplash.webp",
     alt: "Executive boardroom and corporate governance conclave",
   },
   {
@@ -52,7 +52,7 @@ const FIVE_PILLARS: CorporatePillar[] = [
     description:
       "Deploying patient capital into foundational real-economy pillars: agricultural commodity corridors, productive commercial real estate, structured finance syndicates, and high-utility enterprise digital platforms.",
     tagline: "Patient capital in foundational real-economy sectors",
-    image: "/images/real-estate-modern-development.jpg",
+    image: "/images/real-estate-modern-development.webp",
     alt: "Strategic real estate and physical infrastructure",
   },
   {
@@ -61,7 +61,7 @@ const FIVE_PILLARS: CorporatePillar[] = [
     description:
       "Constructing resilient, inflation-hedged balance sheets designed to preserve and grow purchasing power across African economic cycles for participating co-investors, communities, and future generations.",
     tagline: "Compounding balance-sheet resilience across cycles",
-    image: "/images/cytonn-photography-n95VMLxqM2I-unsplash.jpg",
+    image: "/images/cytonn-photography-n95VMLxqM2I-unsplash.webp",
     alt: "Pan-African corporate skyline and wealth compounding",
   },
 ];

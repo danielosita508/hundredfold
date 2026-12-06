@@ -1,43 +1,25 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import FoldInquiryForm from "@/components/the-fold/FoldInquiryForm";
-import MaskedTextReveal from "@/components/animations/MaskedTextReveal";
-import ParallaxImageFrame from "@/components/animations/ParallaxImageFrame";
-import Tilt3DCard from "@/components/animations/Tilt3DCard";
-import { motion, AnimatePresence, useReducedMotion, type Variants } from "framer-motion";
 import {
-  TrendingUpIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  PauseIcon,
-  PlayIcon,
-  ChevronDownIcon,
-} from "@/components/ui/Icons";
+  CinematicHeroWrapper,
+  MaskedHeading,
+  ParallaxFrame,
+  Tilt3DCard,
+} from "@/components/animations/CinematicPrimitives";
+import { motion, useReducedMotion, type Variants } from "motion/react";
+import { ChevronDownIcon } from "@/components/ui/Icons";
 
 const PRO_MAX_EASE = [0.16, 1, 0.3, 1] as const;
 
-// The Fold Hero Auto-Fading Background Slides (Fixed Hero Copy)
-const THE_FOLD_HERO_SLIDES = [
-  {
-    image: "/images/pexels-artem-korolev-2159253660-38320074.jpg",
-    alt: "The Fold Executive Conclave at Hundredfold Headquarters",
-  },
-  {
-    image: "/images/benjamin-child-GWe0dlVD9e0-unsplash.jpg",
-    alt: "Executive Boardroom Conclave and Private Syndicate Assembly",
-  },
-  {
-    image: "/images/adeolu-eletu-E7RLgUjjazc-unsplash.jpg",
-    alt: "Vetted African Enterprise Leadership Cohort",
-  },
-  {
-    image: "/images/charles-forerunner-3fPXt37X6UQ-unsplash.jpg",
-    alt: "Modern Enterprise Infrastructure and High-Yield Venues",
-  },
-];
+// Static Hero Backdrop for The Fold
+const THE_FOLD_HERO_IMAGE = {
+  image: "/images/fold_hero_community.webp",
+  alt: "Hundredfold Innovation Network Investors Meet and Greet Community Assembly",
+};
 
 // Five Progressive Stages of The Fold Journey
 const FOLD_JOURNEY_STAGES = [
@@ -46,7 +28,7 @@ const FOLD_JOURNEY_STAGES = [
     title: "1. LEARN",
     description:
       "Develop your understanding of business, investment, entrepreneurship, financial responsibility and wealth creation through shared knowledge, educational initiatives and community engagement.",
-    image: "/images/fold_event_learn.jpg",
+    image: "/images/fold_event_learn.webp",
     alt: "Hundredfold leader presenting at Investors Meet and Greet",
   },
   {
@@ -54,7 +36,7 @@ const FOLD_JOURNEY_STAGES = [
     title: "2. CONNECT",
     description:
       "Build meaningful relationships with individuals who share your commitment to growth. Engage, exchange ideas and develop relationships that can create value beyond the community.",
-    image: "/images/fold_event_connect.jpg",
+    image: "/images/fold_event_connect.webp",
     alt: "Members connecting and exchanging insights during The Fold session",
   },
   {
@@ -62,7 +44,7 @@ const FOLD_JOURNEY_STAGES = [
     title: "3. COLLABORATE",
     description:
       "Contribute your skills, experience, knowledge and ideas. Explore areas of mutual interest and identify opportunities to work with other members.",
-    image: "/images/fold_event_collaborate.jpg",
+    image: "/images/fold_event_collaborate.webp",
     alt: "Hundredfold members collaborating together in front of network banners",
   },
   {
@@ -70,7 +52,7 @@ const FOLD_JOURNEY_STAGES = [
     title: "4. BUILD",
     description:
       "Move from conversations to meaningful action. Participate in approved initiatives, business ventures, strategic partnerships and other opportunities that align with the Network’s objectives.",
-    image: "/images/fold_event_build.jpg",
+    image: "/images/fold_event_build.webp",
     alt: "Executive strategy presentation during Hundredfold Investors Meet and Greet",
   },
   {
@@ -78,36 +60,13 @@ const FOLD_JOURNEY_STAGES = [
     title: "5. GROW",
     description:
       "Grow through experience, responsible participation, shared achievements and long-term relationships. Contribute to a network that seeks to create value for its members and the wider African economy.",
-    image: "/images/fold_event_grow.jpg",
+    image: "/images/fold_event_grow.webp",
     alt: "Hundredfold leadership addressing community members at the 2026 event",
   },
 ];
 
 export default function TheFoldPage() {
   const shouldReduceMotion = useReducedMotion();
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-
-  // Auto-fading hero carousel timer
-  useEffect(() => {
-    if (isPaused) return;
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % THE_FOLD_HERO_SLIDES.length);
-    }, 6500);
-    return () => clearInterval(timer);
-  }, [isPaused]);
-
-  const handlePrevSlide = () => {
-    setCurrentSlide((prev) => (prev === 0 ? THE_FOLD_HERO_SLIDES.length - 1 : prev - 1));
-  };
-
-  const handleNextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % THE_FOLD_HERO_SLIDES.length);
-  };
-
-  const handleTogglePause = () => {
-    setIsPaused((prev) => !prev);
-  };
 
   const fadeInVariants: Variants = {
     hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 20 },
@@ -147,102 +106,104 @@ export default function TheFoldPage() {
   return (
     <div className="relative overflow-hidden bg-[#E9FDFF] text-[#0C1E20] font-sans">
 
-      {/* ─── SECTION 1: PRESTIGE HERO CAROUSEL ─── */}
-      <section
-        id="overview"
-        className="relative w-full h-[calc(100vh-65px)] min-h-[540px] sm:min-h-[580px] flex flex-col justify-end overflow-hidden bg-black"
-      >
-        {/* Crisp Background Slides with Parallax Frame */}
-        <div className="absolute inset-0 z-0">
-          <AnimatePresence initial={false} mode="wait">
-            <motion.div
-              key={currentSlide}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 1.1, ease: "easeInOut" }}
-              className="absolute inset-0 w-full h-full"
+      {/* ─── SECTION 1: PRESTIGE STATIC HERO ─── */}
+      <CinematicHeroWrapper className="w-full h-[calc(100vh-65px)] min-h-[540px] sm:min-h-[580px]">
+        <section
+          id="overview"
+          className="relative w-full h-full flex flex-col justify-end overflow-hidden bg-black"
+        >
+          {/* Crisp Static Background Image with Parallax & Subtle Ken Burns Drift */}
+          <div className="absolute inset-0 z-0">
+            <ParallaxFrame
+              containerClassName="w-full h-full"
+              className="w-full h-full"
             >
-              <ParallaxImageFrame
-                containerClassName="w-full h-full"
-                className="w-full h-full"
+              <motion.div
+                animate={shouldReduceMotion ? undefined : { scale: [1, 1.08] }}
+                transition={{
+                  duration: 12,
+                  ease: "linear",
+                  repeat: Infinity,
+                  repeatType: "reverse",
+                }}
+                className="relative w-full h-full will-change-transform"
               >
                 <Image
-                  src={THE_FOLD_HERO_SLIDES[currentSlide].image}
-                  alt={THE_FOLD_HERO_SLIDES[currentSlide].alt}
+                  src={THE_FOLD_HERO_IMAGE.image}
+                  alt={THE_FOLD_HERO_IMAGE.alt}
                   fill
                   priority
                   quality={100}
                   sizes="100vw"
-                  className="object-cover object-center"
+                  className="object-cover object-[50%_25%]"
                 />
-              </ParallaxImageFrame>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        {/* Cinematic Overlays */}
-        <div className="absolute inset-0 bg-black/30 z-10 pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/40 z-10 pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent z-10 pointer-events-none" />
-
-        {/* Hero Bottom Container (Unified Left Writeup + Right Actions) */}
-        <div className="relative max-w-[1360px] mx-auto px-6 lg:px-12 w-full z-20 pb-7 sm:pb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-
-          {/* Left: Fixed Hero Headline & Writeup sitting at the bottom-left */}
-          <div className="flex flex-col items-start max-w-[580px]">
-            <MaskedTextReveal
-              as="h1"
-              animate
-              className="font-poppins text-[30px] sm:text-[36px] lg:text-[42px] font-bold leading-[1.15] tracking-[-0.02em] text-white drop-shadow-md text-left"
-            >
-              Welcome to The Fold
-            </MaskedTextReveal>
-
-            {/* Hundredfold Brand Green Accent Divider */}
-            <div className="my-4 sm:my-5 h-[2px] w-[200px] bg-[#9BE564]" />
-
-            <motion.p
-              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.1, ease: PRO_MAX_EASE }}
-              className="font-poppins text-[13px] md:text-[14px] font-normal leading-[1.65] max-w-[480px] text-white/90 drop-shadow-sm text-left"
-            >
-              The Fold is the community at the heart of Hundredfold Innovation Network Ltd, bringing together individuals who believe in the power of collaboration, responsible enterprise and collective progress.
-            </motion.p>
+              </motion.div>
+            </ParallaxFrame>
           </div>
 
-          {/* Right: Quick link and scroll down */}
-          <div className="flex flex-col items-start lg:items-center gap-3 shrink-0">
-            <Link
-              href="#join"
-              className="rounded-full border border-white/80 bg-black/25 px-7 py-3 text-[14px] font-semibold text-white hover:bg-white hover:text-black transition-all shadow-md backdrop-blur-sm whitespace-nowrap"
-            >
-              Join The Fold
-            </Link>
+          {/* Cinematic Overlays */}
+          <div className="absolute inset-0 bg-black/30 z-10 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/40 z-10 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent z-10 pointer-events-none" />
 
-            <button
-              type="button"
-              onClick={() => {
-                const quoteSec = document.getElementById("conclave-statement");
-                if (quoteSec) {
-                  quoteSec.scrollIntoView({ behavior: "smooth" });
-                } else {
-                  window.scrollBy({ top: window.innerHeight - 76, behavior: "smooth" });
-                }
-              }}
-              className="hidden lg:flex flex-col items-center -space-y-1.5 text-white/90 hover:text-white transition-colors cursor-pointer pt-1"
-              aria-label="Scroll to next section"
-            >
-              <ChevronDownIcon className="w-4 h-4 stroke-[2]" />
-              <ChevronDownIcon className="w-4 h-4 stroke-[2]" />
-              <ChevronDownIcon className="w-4 h-4 stroke-[2]" />
-            </button>
+          {/* Hero Bottom Container (Unified Left Writeup + Right Actions) */}
+          <div className="relative max-w-[1360px] mx-auto px-6 lg:px-12 w-full z-20 pb-7 sm:pb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+
+            {/* Left: Fixed Hero Headline & Writeup sitting at the bottom-left */}
+            <div className="flex flex-col items-start max-w-[580px]">
+              <MaskedHeading
+                as="h1"
+                animate
+                className="font-poppins text-[30px] sm:text-[36px] lg:text-[42px] font-bold leading-[1.15] tracking-[-0.02em] text-white drop-shadow-md text-left"
+              >
+                Welcome to The Fold
+              </MaskedHeading>
+
+              {/* Hundredfold Brand Green Accent Divider */}
+              <div className="my-4 sm:my-5 h-[2px] w-[200px] bg-[#9BE564]" />
+
+              <motion.p
+                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.1, ease: PRO_MAX_EASE }}
+                className="font-poppins text-[13px] md:text-[14px] font-normal leading-[1.65] max-w-[480px] text-white/90 drop-shadow-sm text-left"
+              >
+                The Fold is the community at the heart of Hundredfold Innovation Network Ltd, bringing together individuals who believe in the power of collaboration, responsible enterprise and collective progress.
+              </motion.p>
+            </div>
+
+            {/* Right: Quick link and scroll down */}
+            <div className="flex flex-col items-start lg:items-center gap-3 shrink-0">
+              <Link
+                href="#join"
+                className="rounded-full border border-white/80 bg-black/25 px-7 py-3 text-[14px] font-semibold text-white hover:bg-white hover:text-black transition-all shadow-md backdrop-blur-sm whitespace-nowrap"
+              >
+                Join The Fold
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => {
+                  const quoteSec = document.getElementById("conclave-statement");
+                  if (quoteSec) {
+                    quoteSec.scrollIntoView({ behavior: "smooth" });
+                  } else {
+                    window.scrollBy({ top: window.innerHeight - 76, behavior: "smooth" });
+                  }
+                }}
+                className="hidden lg:flex flex-col items-center -space-y-1.5 text-white/90 hover:text-white transition-colors cursor-pointer pt-1"
+                aria-label="Scroll to next section"
+              >
+                <ChevronDownIcon className="w-4 h-4 stroke-[2]" />
+                <ChevronDownIcon className="w-4 h-4 stroke-[2]" />
+                <ChevronDownIcon className="w-4 h-4 stroke-[2]" />
+              </button>
+            </div>
+
           </div>
 
-        </div>
-
-      </section>
+        </section>
+      </CinematicHeroWrapper>
 
       {/* ─── SECTION 2: WHY WE EXIST ─── */}
       <section id="conclave-statement" className="w-full py-12 sm:py-16 px-6 lg:px-12 bg-white/90 border-b border-[#DEF2F4] scroll-mt-20">
@@ -284,12 +245,12 @@ export default function TheFoldPage() {
             >
               <div className="relative w-full min-h-[380px] lg:min-h-full rounded-3xl overflow-hidden shadow-xl border border-white bg-[#0A2F1B] group flex-1">
                 <Image
-                  src="/images/istockphoto-2189200243-612x612.jpg"
-                  alt="Executive roundtable and syndicate cohort assembly"
+                  src="/images/fold_syndicate_framework.webp"
+                  alt="Hundredfold directors presenting the Capital Mobilisation Framework at the Investors Meet and Greet"
                   fill
                   quality={100}
                   sizes="(max-width: 1024px) 100vw, 500px"
-                  className="object-cover object-center grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+                  className="object-cover object-[50%_20%] grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
                 />
 
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none" />
@@ -429,19 +390,19 @@ export default function TheFoldPage() {
 
       {/* ─── SECTION 5: FULL-BLEED PANORAMIC IMAGE BREAK ─── */}
       <section className="relative w-full h-[320px] sm:h-[400px] overflow-hidden bg-black flex items-center justify-center group">
-        <ParallaxImageFrame
+        <ParallaxFrame
           containerClassName="absolute inset-0 w-full h-full pointer-events-none"
           className="w-full h-full"
         >
           <Image
-            src="/images/cytonn-photography-n95VMLxqM2I-unsplash.jpg"
+            src="/images/cytonn-photography-n95VMLxqM2I-unsplash.webp"
             alt="African corporate skyline and sovereign asset development"
             fill
             quality={100}
             sizes="100vw"
             className="object-cover object-center grayscale group-hover:grayscale-0 transition-all duration-700 ease-out"
           />
-        </ParallaxImageFrame>
+        </ParallaxFrame>
 
         <div className="absolute inset-0 bg-black/55 pointer-events-none" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/50 pointer-events-none" />
@@ -461,16 +422,16 @@ export default function TheFoldPage() {
         <div className="max-w-[1240px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
-            {/* Left Column: Magazine Feature Image (Clean photograph of executive leaders overlooking city skyline) */}
+            {/* Left Column: Meet & Greet Feature Image */}
             <div className="lg:col-span-5 flex flex-col justify-center">
               <div className="relative aspect-[3/4] sm:aspect-[4/5] w-full rounded-3xl overflow-hidden shadow-xl border border-white bg-[#0A2F1B] group">
                 <Image
-                  src="/images/charles-forerunner-3fPXt37X6UQ-unsplash.jpg"
-                  alt="The Fold Private Investment Network and Executive Members"
+                  src="/images/fold_join_network.webp"
+                  alt="Hundredfold Founder addressing The Fold Private Investment Network at the Investors Meet and Greet"
                   fill
                   quality={100}
                   sizes="(max-width: 1024px) 100vw, 550px"
-                  className="object-cover object-center grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+                  className="object-cover object-[55%_20%] grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
                 />
               </div>
             </div>
