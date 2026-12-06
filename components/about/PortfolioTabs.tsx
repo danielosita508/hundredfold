@@ -60,7 +60,7 @@ const TABS: TabItem[] = [
       "Strict moisture, grading, and quality compliance protocols",
       "Commercially disciplined contracts with verified processors",
     ],
-    image: "/images/agric-maize-crops.webp",
+    image: "/images/agric-maize-crops-v2.webp",
     caption: "Agriculture Corridor • Sourcing & Aggregation",
     ctaText: "View Agriculture Scope",
     ctaHref: "/investments#agriculture",

@@ -38,7 +38,7 @@ const HERO_SLIDES = [
       "Grounded in institutional governance and disciplined capital stewardship, we pool capabilities and participate in high-conviction ventures across key sovereign sectors.",
   },
   {
-    image: "/images/agric-maize-crops.webp",
+    image: "/images/agric-maize-crops-v2.webp",
     alt: "Agricultural commodity corridors and fertile agro-processing basins",
     title: "Agrarian Corridors & Food Security.",
     description:
@@ -76,7 +76,7 @@ const BUSINESS_SECTORS: SectorItem[] = [
     description:
       "Coordinating agricultural commodity aggregation, farm asset acquisition, and reliable supply chain corridors across productive African basins.",
     images: [
-      "/images/agric-maize-crops.webp",
+      "/images/agric-maize-crops-v2.webp",
       "/images/agric-produce-aggregation.webp",
       "/images/agric-harvest.webp",
     ],

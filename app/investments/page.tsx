@@ -49,9 +49,9 @@ const PORTFOLIO_SECTORS: PortfolioSector[] = [
     id: "agriculture",
     number: "01",
     title: "Agriculture",
-    image: "/images/agric-maize-crops.webp",
+    image: "/images/agric-maize-crops-v2.webp",
     images: [
-      "/images/agric-maize-crops.webp",
+      "/images/agric-maize-crops-v2.webp",
       "/images/agric-produce-aggregation.webp",
       "/images/agric-harvest.webp",
     ],
