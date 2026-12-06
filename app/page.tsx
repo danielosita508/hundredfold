@@ -182,7 +182,7 @@ function SectorCarouselCard({
         </div>
       )}
 
-      {/* Sector Title, Green Line & Description (Completely invisible by default; reveals smoothly on hover) */}
+      {/* Sector Title & Green Line (Completely invisible by default; reveals smoothly on hover) */}
       <div className="relative z-20 p-5 sm:p-6 lg:p-7 flex flex-col justify-end h-full pointer-events-none">
         <div className="opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out">
           <h3 className="font-poppins text-xl sm:text-2xl font-bold tracking-tight text-white drop-shadow-md">
@@ -190,12 +190,7 @@ function SectorCarouselCard({
           </h3>
 
           {/* Accent Green Line */}
-          <div className="w-12 sm:w-14 h-[2px] bg-[#9BE564] my-2.5 rounded-full group-hover:w-16 transition-all duration-300" />
-
-          {/* Sector Description */}
-          <p className="font-poppins text-[13px] sm:text-[14px] font-normal leading-[1.6] text-white/90 drop-shadow-sm pt-1">
-            {sector.description}
-          </p>
+          <div className="w-12 sm:w-14 h-[2px] bg-[#9BE564] mt-2.5 rounded-full group-hover:w-16 transition-all duration-300" />
         </div>
       </div>
     </Link>
